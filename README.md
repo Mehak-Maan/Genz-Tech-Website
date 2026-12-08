@@ -1,4 +1,4 @@
-# Gen-Z Tech website: full source (v5)
+# Gen-Z Tech website
 Open `index.html` in Chrome (double-click). Pages: index, services, work, team, contact.
 - `*.html`: each page is an x-dc template (HTML + CSS) with its page logic in `<script type="text/x-dc" data-dc-script>` at the bottom.
 - `assets/runtime-*.js`: the dc runtime that renders the pages (do not edit).
