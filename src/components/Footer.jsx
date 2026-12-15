@@ -130,7 +130,7 @@ export default function Footer() {
           <a href="mailto:info.genz319@gmail.com" className="nl" style={{ padding: 0 }}>info.genz319@gmail.com</a>
           <a href="tel:+923127413847" className="nl" style={{ padding: 0 }}>0312 7413847</a>
           <a href="https://wa.me/923127413847" target="_blank" rel="noopener noreferrer" className="nl" style={{ padding: 0 }}>WhatsApp</a>
-          <span>[YOUR CITY]</span>
+          <span>Faisalabad</span>
         </div>
       </div>
       <div style={{ borderTop: '1px solid #12121f' }}>
