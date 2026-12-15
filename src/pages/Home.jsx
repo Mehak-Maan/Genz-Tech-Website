@@ -46,6 +46,33 @@ const IDEAS = [
     tags: ['Android', 'iOS', 'Maps & Payments'],
   },
 ];
+const TESTIMONIAL_COLORS = ['var(--c1)', 'var(--c3)', 'var(--c6)'];
+
+const testimonials = [
+  {
+    quote: 'TODO_REAL_QUOTE',
+    name: 'TODO_CLIENT_NAME',
+    company: 'TODO_RESTAURANT_NAME',
+  },
+];
+
+const devSampleTestimonials = import.meta.env.DEV
+  ? [
+      {
+        quote: 'Sample testimonial text for layout preview only.',
+        name: 'Sample Name',
+        company: 'Sample Company',
+        isSample: true,
+      },
+      {
+        quote: 'Sample testimonial text for layout preview only.',
+        name: 'Sample Name',
+        company: 'Sample Company',
+        isSample: true,
+      },
+    ]
+  : [];
+
 const BOT = [
   ['What can you build?', 'Websites, mobile apps, AI chatbots, computer vision and automation. Tell us your idea and we will pick the best route.'],
   ['How does a project start?', 'You share your idea, we reply with a few questions and a plan, then we design, build and launch together.'],
@@ -68,7 +95,16 @@ export default function Home() {
 
   useEffect(() => {
     const iv = setInterval(() => setTick((t) => t + 1), 7000);
-    return () => clearInterval(iv);
+    const visibleTestimonials = import.meta.env.DEV
+    ? [...testimonials, ...devSampleTestimonials]
+    : testimonials.filter(
+        (t) =>
+          !t.quote.startsWith('TODO_') &&
+          !t.name.startsWith('TODO_') &&
+          !t.company.startsWith('TODO_')
+      );
+
+  return () => clearInterval(iv);
   }, []);
 
   const tk = tick % 4;
@@ -223,6 +259,15 @@ export default function Home() {
 
   const kinA = ['BUILD /', 'SHIP /', 'REPEAT /', 'BUILD /', 'SHIP /', 'REPEAT /'];
   const kinB = ['NO CAP', 'JUST CODE', 'NO CAP', 'JUST CODE'];
+
+  const visibleTestimonials = import.meta.env.DEV
+    ? [...testimonials, ...devSampleTestimonials]
+    : testimonials.filter(
+        (t) =>
+          !t.quote.startsWith('TODO_') &&
+          !t.name.startsWith('TODO_') &&
+          !t.company.startsWith('TODO_')
+      );
 
   return (
     <Layout showIntro={true} trailEnabled={true} partyExternalRef={partyExternalRef}>
@@ -384,7 +429,9 @@ export default function Home() {
 <sc-if value="{{ partyOn }}"><span style={{"fontFamily":"'Space Grotesk',sans-serif","fontWeight":"700","color":"var(--c1)"}}>🎉 PARTY MODE ON</span></sc-if></div>
 </section>
 
-<section id="love" style={{"maxWidth":"1280px","margin":"0 auto","padding":"112px 32px 40px","boxSizing":"border-box"}}><div className="rv"><p style={{"margin":"0 0 12px","color":"var(--c3)","fontSize":"14px","fontWeight":"600","letterSpacing":".2em"}}>KIND WORDS</p><h2 className="glitch" data-text="What clients say." style={{"margin":"0 0 56px","maxWidth":"820px","fontFamily":"'Space Grotesk',sans-serif","fontWeight":"700","fontSize":"clamp(32px,4vw,52px)","lineHeight":"1.1","letterSpacing":"-.02em"}}>What clients say.</h2></div><div style={{"display":"flex","flexWrap":"wrap","gap":"24px"}}><article className="lift" style={{"flex":"1 1 300px","minWidth":"0","boxSizing":"border-box","padding":"32px","borderRadius":"24px","background":"#0b0b16","border":"1px solid #23233a","display":"flex","flexDirection":"column","gap":"20px"}}><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style={{"fill":"var(--c1)"}}><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.4C7.6 14.9 8 13.8 8 12.5H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.4c1.4-.7 1.8-1.8 1.8-3.1h-1z"></path></svg><p style={{"margin":"0","color":"#e8e9f5","fontSize":"18px","lineHeight":"1.6"}}>[Client quote: one or two lines about working with Gen-Z Tech.]</p><div><div style={{"fontFamily":"'Space Grotesk',sans-serif","fontWeight":"700"}}>[Client name]</div><div style={{"color":"#A7A9BE","fontSize":"14px"}}>[Company]</div></div></article><article className="lift" style={{"flex":"1 1 300px","minWidth":"0","boxSizing":"border-box","padding":"32px","borderRadius":"24px","background":"#0b0b16","border":"1px solid #23233a","display":"flex","flexDirection":"column","gap":"20px"}}><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style={{"fill":"var(--c3)"}}><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.4C7.6 14.9 8 13.8 8 12.5H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.4c1.4-.7 1.8-1.8 1.8-3.1h-1z"></path></svg><p style={{"margin":"0","color":"#e8e9f5","fontSize":"18px","lineHeight":"1.6"}}>[Client quote: one or two lines about working with Gen-Z Tech.]</p><div><div style={{"fontFamily":"'Space Grotesk',sans-serif","fontWeight":"700"}}>[Client name]</div><div style={{"color":"#A7A9BE","fontSize":"14px"}}>[Company]</div></div></article><article className="lift" style={{"flex":"1 1 300px","minWidth":"0","boxSizing":"border-box","padding":"32px","borderRadius":"24px","background":"#0b0b16","border":"1px solid #23233a","display":"flex","flexDirection":"column","gap":"20px"}}><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style={{"fill":"var(--c6)"}}><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.4C7.6 14.9 8 13.8 8 12.5H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.4c1.4-.7 1.8-1.8 1.8-3.1h-1z"></path></svg><p style={{"margin":"0","color":"#e8e9f5","fontSize":"18px","lineHeight":"1.6"}}>[Client quote: one or two lines about working with Gen-Z Tech.]</p><div><div style={{"fontFamily":"'Space Grotesk',sans-serif","fontWeight":"700"}}>[Client name]</div><div style={{"color":"#A7A9BE","fontSize":"14px"}}>[Company]</div></div></article></div><p style={{"margin":"24px 0 0","color":"#8a8ca6","fontSize":"14px"}}>Placeholders: replace with real quotes from your clients.</p></section>
+{visibleTestimonials.length > 0 && (
+<section id="love" style={{"maxWidth":"1280px","margin":"0 auto","padding":"112px 32px 40px","boxSizing":"border-box"}}><div className="rv"><p style={{"margin":"0 0 12px","color":"var(--c3)","fontSize":"14px","fontWeight":"600","letterSpacing":".2em"}}>KIND WORDS</p><h2 className="glitch" data-text="What clients say." style={{"margin":"0 0 56px","maxWidth":"820px","fontFamily":"'Space Grotesk',sans-serif","fontWeight":"700","fontSize":"clamp(32px,4vw,52px)","lineHeight":"1.1","letterSpacing":"-.02em"}}>What clients say.</h2></div><div style={{"display":"flex","flexWrap":"wrap","gap":"24px"}}>{visibleTestimonials.map((t, idx) => (<article key={idx} className="lift" style={{"flex":"1 1 300px","minWidth":"0","boxSizing":"border-box","padding":"32px","borderRadius":"24px","background":"#0b0b16","border":"1px solid #23233a","display":"flex","flexDirection":"column","gap":"20px"}}><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style={{"fill":TESTIMONIAL_COLORS[idx % TESTIMONIAL_COLORS.length]}}><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.4C7.6 14.9 8 13.8 8 12.5H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.4c1.4-.7 1.8-1.8 1.8-3.1h-1z"></path></svg><p style={{"margin":"0","color":"#e8e9f5","fontSize":"18px","lineHeight":"1.6"}}>{t.quote}</p><div><div style={{"fontFamily":"'Space Grotesk',sans-serif","fontWeight":"700"}}>{t.name}</div><div style={{"color":"#A7A9BE","fontSize":"14px"}}>{t.company}{t.isSample && <span style={{"marginLeft":"8px","fontSize":"11px","letterSpacing":".1em","color":"var(--c3)"}}>SAMPLE</span>}</div></div></article>))}</div></section>
+)}
       <CtaBanner />
     </Layout>
   );
