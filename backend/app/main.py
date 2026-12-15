@@ -1,10 +1,8 @@
 import logging
-from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.db import Base, engine
 from app.routers import chat, contact, health
 
 logging.basicConfig(
@@ -12,14 +10,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
 )
 
-
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    yield
-
-
-app = FastAPI(title="Gen-Z Tech API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Gen-Z Tech API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
