@@ -1,6 +1,6 @@
 import re
 from datetime import datetime, timedelta, timezone
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -20,7 +20,6 @@ EMAIL_RE = re.compile(r"^\S+@\S+\.\S+$")
 def submit_contact(
     payload: ContactRequest,
     request: Request,
-    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ) -> ContactResponse | JSONResponse:
     client_ip = request.client.host if request.client else "unknown"
@@ -74,8 +73,7 @@ def submit_contact(
     db.commit()
     db.refresh(row)
 
-    background_tasks.add_task(
-        send_contact_notification,
+    send_contact_notification(
         row.id,
         name,
         email,
