@@ -1,7 +1,7 @@
 # Gen-Z Tech — Website & API
 
 **Turning Ideas into Technology.**  
-A modern full-stack web application for Gen-Z Tech, migrated from a static 5-page HTML site to **React (Vite + React Router + Three.js)** with a **FastAPI + SQLAlchemy + SQLite** backend.
+A modern full-stack web application for Gen-Z Tech, built with **React (Vite + React Router + Three.js)** and a **FastAPI + SQLAlchemy + SQLite** backend. *(The previous static HTML version is preserved at tag `legacy-static-v5`.)*
 
 ## Tech Stack
 
@@ -25,7 +25,7 @@ A modern full-stack web application for Gen-Z Tech, migrated from a static 5-pag
 │   │   └── test_api.py      # Pytest suite
 │   ├── .env.example         # Environment variable template
 │   └── requirements.txt
-├── original/                # Backup of the original 5 static HTML pages
+├── backend/                 # FastAPI + SQLAlchemy + SQLite API
 ├── public/assets/           # Fonts (.woff2) and logo
 ├── src/
 │   ├── components/          # Layout, Navbar, Footer, Robot, Hero3D, CtaBanner
